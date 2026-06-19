@@ -1,26 +1,39 @@
 # Guia de Linguagens Formais, Autômatos e Compiladores
 
-Este repositório reúne um guia acadêmico completo da disciplina de **Linguagens Formais, Autômatos e Compiladores**, abordando os principais conceitos estudados ao longo do semestre.
+Este guia reúne minhas anotações, revisões, exemplos e exercícios da disciplina de **Linguagens Formais, Autômatos e Compiladores**, estudada ao longo do semestre.
 
-O objetivo é organizar, de forma clara e progressiva, os fundamentos teóricos e práticos necessários para compreender como linguagens são definidas, representadas, reconhecidas e processadas por compiladores.
+A proposta é transformar o conteúdo visto em aula em um material claro, progressivo e consultável, servindo tanto para revisão quanto para apoio a outros estudantes que estejam começando a disciplina.
 
-Este material foi desenvolvido como uma espécie de apostila pública, reunindo anotações, exemplos, explicações, exercícios e conexões entre os principais temas da disciplina.
+O material aborda desde os fundamentos de alfabetos, palavras e linguagens até autômatos, expressões regulares, gramáticas formais, análise léxica, análise sintática, análise semântica e conceitos essenciais de compiladores.
+
+---
+
+## Como usar este guia
+
+Este material pode ser lido de forma sequencial ou consultado por tema. Para uma revisão rápida, recomenda-se começar pelas seções de exercícios resolvidos, principais pegadinhas e resumo final. Para um estudo completo, recomenda-se seguir a ordem do sumário, pois os conceitos são apresentados de forma progressiva.
+
+---
+
+## Escopo do material
+
+Este guia cobre os principais conteúdos estudados na disciplina ao longo do semestre, com foco em fundamentos de linguagens formais, autômatos, expressões regulares, gramáticas e etapas iniciais da construção de compiladores.
+
+Alguns tópicos avançados são citados como caminhos de aprofundamento, mas o objetivo principal é consolidar a base teórica e prática necessária para compreender a disciplina.
 
 ---
 
 ## Sumário geral
 
-* [1. Introdução à disciplina](#1-introdução-à-disciplina)
-* [2. O que é um compilador](#2-o-que-é-um-compilador)
-* [3. Processadores de linguagem](#3-processadores-de-linguagem)
-* [4. Etapas gerais de um compilador](#4-etapas-gerais-de-um-compilador)
-* [5. Alfabeto](#5-alfabeto)
-* [6. Palavras](#6-palavras)
-* [7. Linguagens](#7-linguagens)
-* [8. Relação entre alfabeto, palavra e linguagem](#8-relação-entre-alfabeto-palavra-e-linguagem)
-* [9. Linguagens naturais, formais e de programação](#9-linguagens-naturais-formais-e-de-programação)
-* [10. Paradigmas de programação](#10-paradigmas-de-programação)
-* [11. Resumo da Parte 1](#11-resumo-da-parte-1)
+- [Parte 1 — Fundamentos da disciplina](#1-introdução-à-disciplina)
+- [Parte 2 — Operações com linguagens e autômatos finitos](#12-operações-com-linguagens)
+- [Parte 3 — Expressões regulares](#23-expressões-regulares)
+- [Parte 4 — Gramáticas formais e Hierarquia de Chomsky](#40-gramáticas-formais)
+- [Parte 5 — Análise léxica, análise sintática e análise semântica](#64-o-front-end-de-um-compilador)
+- [Parte 6 — Exercícios resolvidos, revisão e conclusão](#103-exercícios-resolvidos-e-comentados)
+- [Tópicos avançados para aprofundamento](#151-tópicos-avançados-para-aprofundamento)
+- [Referências recomendadas](#152-referências-recomendadas)
+- [Licença](#153-licença)
+- [Autor](#154-autor)
 
 ---
 
@@ -1952,7 +1965,7 @@ L = {w ∈ {0,1}* | w termina com 1}
 
 # 16. Autômato finito determinístico
 
-Um autômato finito determinístico, ou AFD, é aquele em que cada estado possui, para cada símbolo do alfabeto, no máximo uma transição possível.
+Um autômato finito determinístico, ou AFD, é aquele em que cada estado possui, para cada símbolo do alfabeto, uma única transição possível em uma definição formal completa. Em representações didáticas, algumas transições podem ser omitidas e entendidas como rejeição ou ida para um estado morto.
 
 Formalmente:
 
@@ -5025,7 +5038,7 @@ Elas aparecem em:
 
 Uma gramática pode ser entendida como:
 
-```text id="zhtfbb"
+```text
 um sistema gerador de linguagens
 um sistema de reescrita
 uma forma finita de descrever uma linguagem
@@ -5034,7 +5047,7 @@ um dispositivo formal para especificar uma linguagem
 
 A ideia principal é simples:
 
-```text id="qv6llw"
+```text
 A gramática começa por um símbolo inicial
 e aplica regras de produção
 até formar uma palavra composta apenas por símbolos terminais.
@@ -5050,7 +5063,7 @@ Porém, muitas estruturas de linguagens de programação exigem mais poder expre
 
 Exemplos:
 
-```text id="t6shmz"
+```text
 expressões aritméticas
 comandos condicionais
 blocos aninhados
@@ -5066,7 +5079,7 @@ Por isso, entram as gramáticas.
 
 Exemplo:
 
-```text id="7cppjj"
+```text
 if (x > 0) {
     y = 1;
 }
@@ -5074,7 +5087,7 @@ if (x > 0) {
 
 Essa estrutura possui:
 
-```text id="5lubt3"
+```text
 palavra-chave
 condição
 expressão relacional
@@ -5091,13 +5104,13 @@ Uma gramática define como esses elementos podem aparecer juntos de maneira vál
 
 Uma gramática formal é definida por uma quádrupla:
 
-```text id="iqbwag"
+```text
 G = (V, Σ, P, S)
 ```
 
 Onde:
 
-```text id="4l6905"
+```text
 V = conjunto finito de variáveis ou símbolos não terminais
 Σ = conjunto finito de símbolos terminais
 P = conjunto finito de regras de produção
@@ -5114,7 +5127,7 @@ Eles representam categorias sintáticas.
 
 Exemplos:
 
-```text id="gp4keg"
+```text
 S
 A
 B
@@ -5130,7 +5143,7 @@ Eles não aparecem na palavra final.
 
 Exemplo:
 
-```text id="06l5eo"
+```text
 S → aSb
 ```
 
@@ -5146,7 +5159,7 @@ Eles aparecem nas palavras geradas.
 
 Exemplos:
 
-```text id="a1kdwz"
+```text
 a
 b
 0
@@ -5165,7 +5178,7 @@ Em uma linguagem de programação, os terminais normalmente correspondem a token
 
 Exemplo:
 
-```text id="v05r92"
+```text
 IF
 ABRE_PAR
 IDENT
@@ -5185,14 +5198,14 @@ Elas indicam como um símbolo ou sequência pode ser substituído por outro.
 
 Exemplo:
 
-```text id="b58cxs"
+```text
 S → aSb
 S → ab
 ```
 
 A leitura é:
 
-```text id="dx8psr"
+```text
 S pode ser substituído por aSb
 ou S pode ser substituído por ab
 ```
@@ -5201,13 +5214,13 @@ O símbolo `|` indica alternativa.
 
 Assim:
 
-```text id="0ryoqe"
+```text
 S → aSb | ab
 ```
 
 é equivalente a:
 
-```text id="va2l01"
+```text
 S → aSb
 S → ab
 ```
@@ -5220,7 +5233,7 @@ O símbolo inicial é o ponto de partida de qualquer derivação.
 
 Normalmente é representado por:
 
-```text id="764mjw"
+```text
 S
 ```
 
@@ -5228,7 +5241,7 @@ Toda palavra gerada pela gramática começa a partir dele.
 
 Exemplo:
 
-```text id="2ou6k0"
+```text
 S ⇒ aSb ⇒ aaSbb ⇒ aaabbb
 ```
 
@@ -5240,7 +5253,7 @@ Gramáticas podem ser escritas de diferentes formas.
 
 As notações mais comuns são:
 
-```text id="vku4wh"
+```text
 →
 ::=
 |
@@ -5252,13 +5265,13 @@ As notações mais comuns são:
 
 A seta indica produção.
 
-```text id="mm96qp"
+```text
 S → aSb
 ```
 
 Significa:
 
-```text id="6uofxj"
+```text
 S produz aSb
 ```
 
@@ -5268,13 +5281,13 @@ S produz aSb
 
 A notação BNF usa `::=` para indicar definição.
 
-```text id="9r2vr3"
+```text
 <expressão> ::= <termo> | <expressão> "+" <termo>
 ```
 
 Significa:
 
-```text id="nq1nd4"
+```text
 expressão é definida como termo
 ou expressão + termo
 ```
@@ -5285,13 +5298,13 @@ ou expressão + termo
 
 O símbolo `|` representa “ou”.
 
-```text id="u9939x"
+```text
 S → aS | b
 ```
 
 Significa:
 
-```text id="trcbwa"
+```text
 S pode gerar aS
 ou pode gerar b
 ```
@@ -5302,25 +5315,25 @@ ou pode gerar b
 
 A palavra vazia pode ser representada por:
 
-```text id="71sup5"
+```text
 ε
 ```
 
 ou:
 
-```text id="25ck6f"
+```text
 λ
 ```
 
 Exemplo:
 
-```text id="xlkmxq"
+```text
 S → aS | ε
 ```
 
 Essa gramática gera:
 
-```text id="eovxi5"
+```text
 λ
 a
 aa
@@ -5331,7 +5344,7 @@ aaaa
 
 Ou seja:
 
-```text id="9jv2ws"
+```text
 L = {aⁿ | n ≥ 0}
 ```
 
@@ -5343,26 +5356,26 @@ A linguagem gerada por uma gramática `G` é o conjunto de todas as palavras com
 
 Representação:
 
-```text id="6iq7sw"
+```text
 L(G)
 ```
 
 Definição intuitiva:
 
-```text id="xo30oi"
+```text
 L(G) = conjunto de todas as palavras que a gramática consegue gerar
 ```
 
 Exemplo:
 
-```text id="nrosfb"
+```text
 G:
 S → aS | b
 ```
 
 Derivações possíveis:
 
-```text id="q0oisv"
+```text
 S ⇒ b
 S ⇒ aS ⇒ ab
 S ⇒ aS ⇒ aaS ⇒ aab
@@ -5371,13 +5384,13 @@ S ⇒ aS ⇒ aaS ⇒ aaaS ⇒ aaab
 
 Logo:
 
-```text id="lt3bur"
+```text
 L(G) = {aⁿb | n ≥ 0}
 ```
 
 Ou seja:
 
-```text id="i5gkcj"
+```text
 b
 ab
 aab
@@ -5394,7 +5407,7 @@ Derivação é o processo de aplicar regras de produção de uma gramática para
 
 Usamos o símbolo:
 
-```text id="1iqivp"
+```text
 ⇒
 ```
 
@@ -5402,13 +5415,13 @@ para indicar um passo de derivação.
 
 Exemplo:
 
-```text id="0qyfzv"
+```text
 S → aSb | ab
 ```
 
 Derivando `aaabbb`:
 
-```text id="ec1flb"
+```text
 S
 ⇒ aSb
 ⇒ aaSbb
@@ -5425,7 +5438,7 @@ Uma forma sentencial é uma cadeia intermediária que pode conter terminais e n�
 
 Exemplo:
 
-```text id="d3564k"
+```text
 aaSbb
 ```
 
@@ -5439,7 +5452,7 @@ Uma sentença é uma cadeia formada apenas por símbolos terminais.
 
 Exemplo:
 
-```text id="q7sjmp"
+```text
 aaabbb
 ```
 
@@ -5453,14 +5466,14 @@ Na derivação à esquerda, sempre substituímos o não terminal mais à esquerd
 
 Exemplo:
 
-```text id="r7n0yr"
+```text
 S → aS | A
 A → bA | b
 ```
 
 Derivando `aaabb`:
 
-```text id="mpytkg"
+```text
 S
 ⇒ aS
 ⇒ aaS
@@ -5480,7 +5493,7 @@ Na derivação à direita, sempre substituímos o não terminal mais à direita.
 
 Exemplo:
 
-```text id="mj7kk0"
+```text
 S → AB
 A → a
 B → bB | b
@@ -5488,7 +5501,7 @@ B → bB | b
 
 Derivando `abb` à direita:
 
-```text id="g7zn2v"
+```text
 S
 ⇒ AB
 ⇒ AbB
@@ -5506,7 +5519,7 @@ Em compiladores, a derivação mostra como uma sequência de tokens pode ser exp
 
 Exemplo:
 
-```text id="c23z74"
+```text
 5 + 4 * 3
 ```
 
@@ -5524,7 +5537,7 @@ Gramáticas não servem apenas para linguagens de programação. Elas também po
 
 Considere a gramática:
 
-```text id="3oazqx"
+```text
 <sentença> ::= <sujeito> <predicado>
 
 <sujeito> ::= <substantivo>
@@ -5548,13 +5561,13 @@ Considere a gramática:
 
 Queremos gerar:
 
-```text id="5sjk58"
+```text
 o bom cachorro olha o livro
 ```
 
 Derivação:
 
-```text id="s3a6j5"
+```text
 <sentença>
 ⇒ <sujeito> <predicado>
 ⇒ <artigo> <adjetivo> <substantivo> <predicado>
@@ -5576,7 +5589,7 @@ Essa derivação mostra como uma sentença pode ser construída por sucessivas s
 
 Em linguagens de programação, gramáticas definem estruturas como:
 
-```text id="emr2pj"
+```text
 declarações
 atribuições
 expressões
@@ -5590,7 +5603,7 @@ chamadas de função
 
 Exemplo simplificado:
 
-```text id="0uct5t"
+```text
 <comando> ::= <atribuição> | <condicional> | <repetição>
 
 <atribuição> ::= <id> "=" <expressão> ";"
@@ -5608,13 +5621,13 @@ Exemplo simplificado:
 
 Essa gramática permite construir sentenças como:
 
-```c id="ea7o3d"
+```c
 x = 5 + 4 * 3;
 ```
 
 ou:
 
-```c id="rzf4pu"
+```c
 if (x > 0) y = 1;
 ```
 
@@ -5628,7 +5641,7 @@ Ela mostra a organização interna da sentença.
 
 Em uma árvore sintática:
 
-```text id="5d0c2k"
+```text
 raiz       → símbolo inicial
 nós internos → símbolos não terminais
 folhas     → símbolos terminais
@@ -5642,19 +5655,19 @@ A árvore sintática mostra não apenas que a sentença é válida, mas também 
 
 Gramática:
 
-```text id="9o187m"
+```text
 S → aSb | ab
 ```
 
 Palavra:
 
-```text id="cb2clo"
+```text
 aabb
 ```
 
 Derivação:
 
-```text id="wja0qn"
+```text
 S
 ⇒ aSb
 ⇒ aabb
@@ -5662,7 +5675,7 @@ S
 
 Árvore sintática conceitual:
 
-```text id="ksbd4c"
+```text
         S
      /  |  \
     a   S   b
@@ -5672,7 +5685,7 @@ S
 
 As folhas, lidas da esquerda para a direita, formam:
 
-```text id="hurmwm"
+```text
 aabb
 ```
 
@@ -5682,7 +5695,7 @@ aabb
 
 Considere a expressão:
 
-```text id="3qre7k"
+```text
 5 + 4 * 3
 ```
 
@@ -5690,19 +5703,19 @@ A multiplicação possui precedência maior do que a soma.
 
 Logo, a estrutura correta é:
 
-```text id="xbx96l"
+```text
 5 + (4 * 3)
 ```
 
 Não:
 
-```text id="cqyadt"
+```text
 (5 + 4) * 3
 ```
 
 Uma gramática que representa essa precedência é:
 
-```text id="r7xg4q"
+```text
 Expressão → Termo Expressão'
 Expressão' → "+" Termo Expressão' | ε
 
@@ -5714,7 +5727,7 @@ Fator → NUM
 
 A ideia é:
 
-```text id="blp8df"
+```text
 Expressão controla soma
 Termo controla multiplicação
 Fator controla elementos básicos
@@ -5728,7 +5741,7 @@ Como `Termo` está dentro de `Expressão`, a multiplicação fica estruturalment
 
 Usando a gramática:
 
-```text id="uhwwsq"
+```text
 Expressão → Termo Expressão'
 Expressão' → "+" Termo Expressão' | ε
 Termo → Fator Termo'
@@ -5738,7 +5751,7 @@ Fator → NUM
 
 Derivação:
 
-```text id="qscqia"
+```text
 Expressão
 ⇒ Termo Expressão'
 ⇒ Fator Termo' Expressão'
@@ -5755,13 +5768,13 @@ Expressão
 
 Interpretação:
 
-```text id="1x0j0s"
+```text
 5 + 4 * 3
 ```
 
 é entendido como:
 
-```text id="0xgpa7"
+```text
 5 + (4 * 3)
 ```
 
@@ -5773,25 +5786,25 @@ Uma gramática é ambígua quando uma mesma sentença pode possuir mais de uma �
 
 Exemplo clássico:
 
-```text id="entjl0"
+```text
 E → E + E | E * E | id
 ```
 
 Para a sentença:
 
-```text id="pcqocf"
+```text
 id + id * id
 ```
 
 existem duas interpretações possíveis:
 
-```text id="s7yqup"
+```text
 id + (id * id)
 ```
 
 ou:
 
-```text id="n5vel7"
+```text
 (id + id) * id
 ```
 
@@ -5805,25 +5818,25 @@ Em compiladores, ambiguidade é um problema porque o compilador precisa saber ex
 
 A expressão:
 
-```text id="88gvo9"
+```text
 5 + 4 * 3
 ```
 
 deve ser interpretada como:
 
-```text id="r0qs4j"
+```text
 5 + (4 * 3)
 ```
 
 e não como:
 
-```text id="gvqgm8"
+```text
 (5 + 4) * 3
 ```
 
 Essas interpretações geram resultados diferentes.
 
-```text id="63pyst"
+```text
 5 + (4 * 3) = 17
 (5 + 4) * 3 = 27
 ```
@@ -5838,13 +5851,13 @@ Uma forma de eliminar ambiguidade é separar os níveis da gramática.
 
 Gramática ambígua:
 
-```text id="qext2t"
+```text
 E → E + E | E * E | id
 ```
 
 Gramática não ambígua com precedência:
 
-```text id="fc3zpp"
+```text
 E → E + T | T
 T → T * F | F
 F → id
@@ -5852,7 +5865,7 @@ F → id
 
 Interpretação:
 
-```text id="ijolrw"
+```text
 E controla soma
 T controla multiplicação
 F controla identificadores, números e parênteses
@@ -5868,19 +5881,19 @@ Além da precedência, operadores também possuem associatividade.
 
 Exemplo:
 
-```text id="f67o2k"
+```text
 a - b - c
 ```
 
 Se `-` for associativo à esquerda:
 
-```text id="o5g9o0"
+```text
 (a - b) - c
 ```
 
 Se fosse associativo à direita:
 
-```text id="8gh06e"
+```text
 a - (b - c)
 ```
 
@@ -5902,13 +5915,13 @@ A recursão permite representar linguagens infinitas com um número finito de re
 
 Exemplo:
 
-```text id="hw700h"
+```text
 S → aS | b
 ```
 
 Essa gramática gera:
 
-```text id="q4gk2f"
+```text
 b
 ab
 aab
@@ -5924,7 +5937,7 @@ A recursão aparece à direita do terminal `a`.
 
 Exemplo:
 
-```text id="ev17mf"
+```text
 E → E + T | T
 ```
 
@@ -5932,7 +5945,7 @@ Essa gramática é recursiva à esquerda.
 
 Ela representa expressões como:
 
-```text id="z1tvzj"
+```text
 id
 id + id
 id + id + id
@@ -5946,13 +5959,13 @@ A recursão à esquerda é útil para representar associatividade à esquerda, m
 
 Exemplo:
 
-```text id="aqpet6"
+```text
 S → aSb | ab
 ```
 
 Essa gramática gera:
 
-```text id="eitbib"
+```text
 ab
 aabb
 aaabbb
@@ -5972,13 +5985,13 @@ Ela é usada para manter correspondência entre quantidades de símbolos.
 
 Gramática:
 
-```text id="2r3mx4"
+```text
 S → aSb | ab
 ```
 
 Derivações:
 
-```text id="l8dy22"
+```text
 S ⇒ ab
 S ⇒ aSb ⇒ aabb
 S ⇒ aSb ⇒ aaSbb ⇒ aaabbb
@@ -5986,13 +5999,13 @@ S ⇒ aSb ⇒ aaSbb ⇒ aaabbb
 
 Linguagem:
 
-```text id="3kb2cr"
+```text
 L = {aⁿbⁿ | n ≥ 1}
 ```
 
 Classificação:
 
-```text id="mm7mw6"
+```text
 Tipo 2 — Livre de contexto
 ```
 
@@ -6006,13 +6019,13 @@ Porque o lado esquerdo de cada produção possui apenas um não terminal.
 
 Gramática:
 
-```text id="aamx3k"
+```text
 S → aSb | ε
 ```
 
 Derivações:
 
-```text id="53b7w6"
+```text
 S ⇒ ε
 S ⇒ aSb ⇒ ab
 S ⇒ aSb ⇒ aaSbb ⇒ aabb
@@ -6021,7 +6034,7 @@ S ⇒ aSb ⇒ aaSbb ⇒ aaaSbbb ⇒ aaabbb
 
 Linguagem:
 
-```text id="pa8kvu"
+```text
 L = {aⁿbⁿ | n ≥ 0}
 ```
 
@@ -6033,14 +6046,14 @@ A diferença para o exemplo anterior é que esta gramática aceita a palavra vaz
 
 Gramática:
 
-```text id="lm4mjr"
+```text
 S → aS | A
 A → bA | b
 ```
 
 Derivando `aaabb`:
 
-```text id="4e9qnf"
+```text
 S
 ⇒ aS
 ⇒ aaS
@@ -6052,19 +6065,19 @@ S
 
 Linguagem:
 
-```text id="3lc1qu"
+```text
 L = {aⁿbᵐ | n ≥ 0 e m ≥ 1}
 ```
 
 Expressão regular equivalente:
 
-```text id="jqzxqt"
+```text
 a*b+
 ```
 
 Classificação:
 
-```text id="3bnyzo"
+```text
 Tipo 3 — Regular
 ```
 
@@ -6078,13 +6091,13 @@ Porque as produções são lineares à direita.
 
 Uma linguagem de parênteses balanceados pode ser definida por:
 
-```text id="gpwzej"
+```text
 S → SS | (S) | ε
 ```
 
 Ela gera:
 
-```text id="mh9lu3"
+```text
 ε
 ()
 ()()
@@ -6095,7 +6108,7 @@ Ela gera:
 
 Exemplos que não pertencem:
 
-```text id="lj0dic"
+```text
 (
 )
 )(
@@ -6113,7 +6126,7 @@ Ela exige memória de pilha, pois é necessário controlar aberturas e fechament
 
 Gramática:
 
-```text id="05foq7"
+```text
 S → (L) | a
 L → L,S | S
 ```
@@ -6122,7 +6135,7 @@ Essa gramática gera listas com elementos `a` e sublistas.
 
 Exemplos:
 
-```text id="0udbxw"
+```text
 a
 (a)
 (a,a)
@@ -6132,7 +6145,7 @@ a
 
 Derivando `(a,a)`:
 
-```text id="gxo0jo"
+```text
 S
 ⇒ (L)
 ⇒ (L,S)
@@ -6143,7 +6156,7 @@ S
 
 Derivando `(a,(a,a))`:
 
-```text id="e3866n"
+```text
 S
 ⇒ (L)
 ⇒ (L,S)
@@ -6164,7 +6177,7 @@ Essa gramática mostra a capacidade das gramáticas livres de contexto de repres
 
 Gramática:
 
-```text id="qfl345"
+```text
 expressao → expressao or termo | termo
 termo → termo and fator | fator
 fator → not fator | (expressao) | true | false
@@ -6172,13 +6185,13 @@ fator → not fator | (expressao) | true | false
 
 Precedência:
 
-```text id="p9ffat"
+```text
 not > and > or
 ```
 
 Interpretação:
 
-```text id="gavlqr"
+```text
 fator controla not, true, false e parênteses
 termo controla and
 expressao controla or
@@ -6186,25 +6199,25 @@ expressao controla or
 
 Exemplo:
 
-```text id="zh5y0b"
+```text
 not true or false
 ```
 
 é interpretado como:
 
-```text id="81e5hm"
+```text
 (not true) or false
 ```
 
 e não como:
 
-```text id="nud4dv"
+```text
 not (true or false)
 ```
 
 Para forçar outra ordem, usamos parênteses:
 
-```text id="4ih825"
+```text
 not (true or false)
 ```
 
@@ -6218,7 +6231,7 @@ Ela organiza as linguagens de acordo com o poder expressivo das gramáticas e da
 
 A hierarquia é:
 
-```text id="rhecb4"
+```text
 Tipo 0 → Irrestrita
 Tipo 1 → Sensível ao contexto
 Tipo 2 → Livre de contexto
@@ -6227,13 +6240,13 @@ Tipo 3 → Regular
 
 A relação de inclusão é:
 
-```text id="sd0lqy"
+```text
 Tipo 3 ⊂ Tipo 2 ⊂ Tipo 1 ⊂ Tipo 0
 ```
 
 Ou seja:
 
-```text id="8i1qma"
+```text
 Toda linguagem regular é livre de contexto.
 Toda linguagem livre de contexto é sensível ao contexto.
 Toda linguagem sensível ao contexto é irrestrita.
@@ -6241,13 +6254,13 @@ Toda linguagem sensível ao contexto é irrestrita.
 
 Também podemos escrever:
 
-```text id="04i0rr"
+```text
 Tipo 0 ⊃ Tipo 1 ⊃ Tipo 2 ⊃ Tipo 3
 ```
 
 Portanto:
 
-```text id="5579hr"
+```text
 Tipo 0 contém todos.
 Tipo 3 é o mais restrito.
 ```
@@ -6273,7 +6286,7 @@ Elas geram linguagens regulares.
 
 Linguagens regulares também podem ser descritas por:
 
-```text id="0bmdcp"
+```text
 expressões regulares
 autômatos finitos
 gramáticas regulares
@@ -6285,7 +6298,7 @@ gramáticas regulares
 
 Uma gramática regular costuma ter regras no formato:
 
-```text id="ljtbvi"
+```text
 A → aB
 A → a
 A → ε
@@ -6293,7 +6306,7 @@ A → ε
 
 ou, de forma linear à esquerda:
 
-```text id="sndhpj"
+```text
 A → Ba
 A → a
 A → ε
@@ -6301,7 +6314,7 @@ A → ε
 
 Importante:
 
-```text id="3o1aad"
+```text
 A gramática deve manter consistência:
 ou é linear à direita,
 ou é linear à esquerda.
@@ -6313,14 +6326,14 @@ Misturar os dois formatos pode fazer a gramática deixar de ser regular.
 
 ## 52.2 Exemplo de gramática regular
 
-```text id="8t6tav"
+```text
 S → aS | B
 B → bB | b
 ```
 
 Essa gramática gera:
 
-```text id="fbp3t2"
+```text
 b
 ab
 aab
@@ -6332,13 +6345,13 @@ aabb
 
 Linguagem:
 
-```text id="b6k0qm"
+```text
 L = {aⁿbᵐ | n ≥ 0 e m ≥ 1}
 ```
 
 Regex equivalente:
 
-```text id="n22i14"
+```text
 a*b+
 ```
 
@@ -6348,7 +6361,7 @@ a*b+
 
 A máquina associada às linguagens regulares é o autômato finito.
 
-```text id="zlcs93"
+```text
 Tipo 3 → Autômato finito
 ```
 
@@ -6356,7 +6369,7 @@ Autômatos finitos possuem memória limitada.
 
 Eles são adequados para padrões simples, como:
 
-```text id="4dp68i"
+```text
 termina com 1
 começa com abc
 contém determinado símbolo
@@ -6372,13 +6385,13 @@ As gramáticas do Tipo 2 são chamadas de gramáticas livres de contexto.
 
 Elas possuem produções no formato:
 
-```text id="mbwqcx"
+```text
 A → α
 ```
 
 Onde:
 
-```text id="m55wfu"
+```text
 A é um único símbolo não terminal
 α é uma cadeia de terminais e/ou não terminais
 ```
@@ -6389,7 +6402,7 @@ O lado esquerdo deve conter apenas um não terminal.
 
 ## 53.1 Exemplo
 
-```text id="wr6f9l"
+```text
 S → aSb | ab
 ```
 
@@ -6397,7 +6410,7 @@ Essa gramática é livre de contexto.
 
 Ela gera:
 
-```text id="di8cn1"
+```text
 ab
 aabb
 aaabbb
@@ -6406,7 +6419,7 @@ aaaabbbb
 
 Linguagem:
 
-```text id="myvdci"
+```text
 L = {aⁿbⁿ | n ≥ 1}
 ```
 
@@ -6420,7 +6433,7 @@ Mas é livre de contexto, pois pode ser reconhecida por um autômato com pilha.
 
 A máquina associada às linguagens livres de contexto é o autômato com pilha.
 
-```text id="572hg9"
+```text
 Tipo 2 → Autômato com pilha
 ```
 
@@ -6430,13 +6443,13 @@ Exemplo:
 
 Para reconhecer:
 
-```text id="d4tnyh"
+```text
 aⁿbⁿ
 ```
 
 o autômato pode:
 
-```text id="65f24d"
+```text
 empilhar um símbolo para cada a
 desempilhar um símbolo para cada b
 aceitar se a pilha esvaziar corretamente
@@ -6450,7 +6463,7 @@ Gramáticas livres de contexto são extremamente importantes em compiladores.
 
 Elas descrevem:
 
-```text id="lj8got"
+```text
 expressões aritméticas
 comandos
 blocos
@@ -6473,13 +6486,13 @@ Elas permitem que uma substituição dependa do contexto em que um símbolo apar
 
 Formato geral:
 
-```text id="pqbuqw"
+```text
 αAβ → αγβ
 ```
 
 Onde:
 
-```text id="dq1ek6"
+```text
 A é um não terminal
 α e β são contextos
 γ é uma cadeia não vazia
@@ -6487,7 +6500,7 @@ A é um não terminal
 
 A ideia é:
 
-```text id="5iimjw"
+```text
 A só pode ser substituído por γ quando aparece entre α e β.
 ```
 
@@ -6499,7 +6512,7 @@ Em gramáticas sensíveis ao contexto, as produções normalmente não diminuem 
 
 Ou seja:
 
-```text id="qad0mo"
+```text
 |lado direito| ≥ |lado esquerdo|
 ```
 
@@ -6511,7 +6524,7 @@ com exceções controladas para a palavra vazia em algumas definições formais.
 
 A linguagem:
 
-```text id="9rpyb0"
+```text
 L = {aⁿbⁿcⁿ | n ≥ 1}
 ```
 
@@ -6519,7 +6532,7 @@ L = {aⁿbⁿcⁿ | n ≥ 1}
 
 Exemplos:
 
-```text id="9bnk18"
+```text
 abc
 aabbcc
 aaabbbccc
@@ -6528,7 +6541,7 @@ aaaabbbbcccc
 
 Ela exige a mesma quantidade de:
 
-```text id="747cqy"
+```text
 a
 b
 c
@@ -6542,7 +6555,7 @@ Esse controle triplo não pode ser feito por autômato finito nem por autômato 
 
 A máquina associada às linguagens sensíveis ao contexto é o autômato linearmente limitado.
 
-```text id="tjd3sb"
+```text
 Tipo 1 → Autômato linearmente limitado
 ```
 
@@ -6558,13 +6571,13 @@ Elas possuem poucas restrições sobre as produções.
 
 Formato geral:
 
-```text id="fs7p5l"
+```text
 α → β
 ```
 
 Onde:
 
-```text id="cgbok8"
+```text
 α e β são cadeias de terminais e/ou não terminais
 α deve conter pelo menos um não terminal
 ```
@@ -6577,7 +6590,7 @@ Esse tipo de gramática pode representar linguagens recursivamente enumeráveis.
 
 A máquina associada às linguagens Tipo 0 é a Máquina de Turing.
 
-```text id="zfy19q"
+```text
 Tipo 0 → Máquina de Turing
 ```
 
@@ -6608,19 +6621,19 @@ Por serem muito gerais, elas são teoricamente poderosas, mas menos práticas pa
 
 Do mais poderoso para o mais restrito:
 
-```text id="jma8uu"
+```text
 Tipo 0 > Tipo 1 > Tipo 2 > Tipo 3
 ```
 
 Em termos de inclusão:
 
-```text id="dd8il4"
+```text
 Tipo 0 ⊃ Tipo 1 ⊃ Tipo 2 ⊃ Tipo 3
 ```
 
 Do mais simples para o mais geral:
 
-```text id="f371vn"
+```text
 Tipo 3 ⊂ Tipo 2 ⊂ Tipo 1 ⊂ Tipo 0
 ```
 
@@ -6628,14 +6641,14 @@ Tipo 3 ⊂ Tipo 2 ⊂ Tipo 1 ⊂ Tipo 0
 
 ## 56.2 Como memorizar
 
-```text id="lra8ky"
+```text
 0 contém todos.
 3 está dentro de todos.
 ```
 
 Ou:
 
-```text id="iw3ma4"
+```text
 Regular
 ⊂ Livre de contexto
 ⊂ Sensível ao contexto
@@ -6654,13 +6667,13 @@ Veja se todas as produções seguem um formato linear.
 
 Exemplo regular:
 
-```text id="b16sq1"
+```text
 S → aS | b
 ```
 
 Formato:
 
-```text id="iq1tqi"
+```text
 A → aB
 A → a
 ```
@@ -6675,7 +6688,7 @@ Se o lado esquerdo de cada produção possui apenas um não terminal, a gramáti
 
 Exemplo:
 
-```text id="809m78"
+```text
 S → aSb | ab
 ```
 
@@ -6683,7 +6696,7 @@ O lado esquerdo é apenas `S`.
 
 Logo:
 
-```text id="x39h5t"
+```text
 Tipo 2
 ```
 
@@ -6697,7 +6710,7 @@ Se as produções dependem de símbolos ao redor e não diminuem o tamanho da ca
 
 Exemplo:
 
-```text id="65cr0v"
+```text
 aAb → aXb
 ```
 
@@ -6711,7 +6724,7 @@ Se a gramática possui regras muito livres, com cadeias arbitrárias no lado esq
 
 Exemplo:
 
-```text id="2iksss"
+```text
 AB → a
 BaC → Cb
 ```
@@ -6720,7 +6733,7 @@ BaC → Cb
 
 ## 57.5 Regra prática
 
-```text id="pk6iot"
+```text
 Se parece regex/autômato finito → Tipo 3.
 Se tem um único não terminal à esquerda → Tipo 2.
 Se depende de contexto e não contrai → Tipo 1.
@@ -6735,13 +6748,13 @@ Se é totalmente geral → Tipo 0.
 
 Exemplo:
 
-```text id="x5h1fn"
+```text
 L = {w ∈ {0,1}* | w termina com 1}
 ```
 
 Regex:
 
-```text id="nn1a9l"
+```text
 [01]*1
 ```
 
@@ -6749,7 +6762,7 @@ Autômato finito possível.
 
 Classificação:
 
-```text id="r3hm1m"
+```text
 Tipo 3
 ```
 
@@ -6759,19 +6772,19 @@ Tipo 3
 
 Exemplo:
 
-```text id="911dzv"
+```text
 L = {aⁿbⁿ | n ≥ 0}
 ```
 
 Gramática:
 
-```text id="pss1gz"
+```text
 S → aSb | ε
 ```
 
 Classificação:
 
-```text id="obljkt"
+```text
 Tipo 2
 ```
 
@@ -6783,13 +6796,13 @@ Não é regular porque exige contagem igual entre `a` e `b`.
 
 Exemplo:
 
-```text id="gbp14w"
+```text
 L = {aⁿbⁿcⁿ | n ≥ 1}
 ```
 
 Classificação:
 
-```text id="pi77gv"
+```text
 Tipo 1
 ```
 
@@ -6801,7 +6814,7 @@ Não é livre de contexto porque exige três contagens sincronizadas.
 
 Existe uma relação importante entre os modelos formais.
 
-```text id="clb1jr"
+```text
 Expressão regular
 ⇔ Gramática regular
 ⇔ Autômato finito
@@ -6813,19 +6826,19 @@ Exemplo:
 
 Linguagem:
 
-```text id="r7pyjy"
+```text
 cadeias binárias que terminam em 1
 ```
 
 Regex:
 
-```text id="9o28zq"
+```text
 [01]*1
 ```
 
 Autômato:
 
-```text id="wt5gw7"
+```text
 q0 --0--> q0
 q0 --1--> q1
 q1 --0--> q0
@@ -6834,14 +6847,14 @@ q1 --1--> q1
 
 Gramática regular:
 
-```text id="m7du74"
+```text
 S → 0S | 1A
 A → 0S | 1A | ε
 ```
 
 Estado final:
 
-```text id="7l2bid"
+```text
 A
 ```
 
@@ -6855,25 +6868,25 @@ A análise sintática é a etapa do compilador responsável por verificar se a s
 
 A análise léxica transforma caracteres em tokens.
 
-```text id="rpu0zj"
+```text
 caracteres → tokens
 ```
 
 A análise sintática transforma tokens em estrutura.
 
-```text id="0so7jh"
+```text
 tokens → árvore sintática
 ```
 
 Exemplo:
 
-```c id="2x9ssf"
+```c
 if (x > 0) y = 1;
 ```
 
 Tokens:
 
-```text id="qyx0ys"
+```text
 IF
 ABRE_PAR
 IDENT
@@ -6894,7 +6907,7 @@ A gramática define se essa sequência forma um comando `if` válido.
 
 Código:
 
-```c id="30dx18"
+```c
 if x > 0) y = 1;
 ```
 
@@ -6906,13 +6919,13 @@ O problema é sintático.
 
 A gramática esperaria algo como:
 
-```text id="3on0af"
+```text
 if "(" expressão ")" comando
 ```
 
 Mas recebeu:
 
-```text id="wqjiug"
+```text
 if expressão ")" comando
 ```
 
@@ -6924,7 +6937,7 @@ Falta o parêntese de abertura.
 
 Em um compilador real, a gramática é usada para:
 
-```text id="8fvlk6"
+```text
 definir a sintaxe da linguagem
 construir o parser
 detectar erros sintáticos
@@ -6937,7 +6950,7 @@ preparar a análise semântica
 
 A árvore sintática gerada será usada posteriormente para:
 
-```text id="vdvu2t"
+```text
 verificação de tipos
 verificação de escopo
 geração de código intermediário
@@ -6971,7 +6984,7 @@ Esta parte apresentou gramáticas formais, derivações, árvores sintáticas, a
 
 Os principais pontos são:
 
-```text id="dfseap"
+```text
 Gramática
 → sistema formal que gera linguagens
 
@@ -6993,26 +7006,26 @@ S
 
 Derivação:
 
-```text id="26wvxl"
+```text
 aplicação de regras de produção
 para gerar uma palavra da linguagem
 ```
 
 Árvore sintática:
 
-```text id="ebjkzh"
+```text
 representação hierárquica da estrutura gramatical
 ```
 
 Ambiguidade:
 
-```text id="fsm8pd"
+```text
 ocorre quando uma sentença possui mais de uma árvore sintática possível
 ```
 
 Hierarquia de Chomsky:
 
-```text id="84gm7n"
+```text
 Tipo 0 → Irrestrita
 Tipo 1 → Sensível ao contexto
 Tipo 2 → Livre de contexto
@@ -7021,20 +7034,20 @@ Tipo 3 → Regular
 
 Relação de inclusão:
 
-```text id="v4b6r9"
+```text
 Tipo 3 ⊂ Tipo 2 ⊂ Tipo 1 ⊂ Tipo 0
 ```
 
 Ou:
 
-```text id="q50l0r"
+```text
 Tipo 0 contém todos.
 Tipo 3 é o mais restrito.
 ```
 
 Exemplos fundamentais:
 
-```text id="1kmr1p"
+```text
 [01]*1
 → linguagem regular
 → Tipo 3
@@ -7050,7 +7063,7 @@ L = {aⁿbⁿcⁿ | n ≥ 1}
 
 Ideia central:
 
-```text id="86v8nu"
+```text
 Gramáticas definem como sentenças válidas são formadas.
 Derivações mostram como palavras são geradas.
 Árvores sintáticas mostram a estrutura dessas palavras.
@@ -12210,15 +12223,15 @@ escopo atual → externo → global
 
 # 147. Tabela de exemplos por classificação
 
-| Linguagem                             | Exemplo    | Classificação |        |        |
-| ------------------------------------- | ---------- | ------------- | ------ | ------ |
-| Cadeias binárias terminadas em 1      | `[01]*1`   | Tipo 3        |        |        |
-| Cadeias sobre a/b terminadas em abb   | `(a        | b)*abb`       | Tipo 3 |        |
-| Zero ou mais `a`, um ou mais `b`      | `a*b+`     | Tipo 3        |        |        |
-| Mesma quantidade de `a` e `b`         | `{aⁿbⁿ}`   | Tipo 2        |        |        |
-| Parênteses balanceados                | `S → SS    | (S)           | λ`     | Tipo 2 |
-| Mesma quantidade de `a`, `b` e `c`    | `{aⁿbⁿcⁿ}` | Tipo 1        |        |        |
-| Linguagens recursivamente enumeráveis | geral      | Tipo 0        |        |        |
+| Linguagem | Exemplo | Classificação |
+|---|---|---|
+| Cadeias binárias terminadas em 1 | <code>[01]*1</code> | Tipo 3 |
+| Cadeias sobre a/b terminadas em `abb` | <code>(a&#124;b)*abb</code> | Tipo 3 |
+| Zero ou mais `a`, um ou mais `b` | <code>a*b+</code> | Tipo 3 |
+| Mesma quantidade de `a` e `b` | <code>{aⁿbⁿ}</code> | Tipo 2 |
+| Parênteses balanceados | <code>S → SS &#124; (S) &#124; λ</code> | Tipo 2 |
+| Mesma quantidade de `a`, `b` e `c` | <code>{aⁿbⁿcⁿ}</code> | Tipo 1 |
+| Linguagens recursivamente enumeráveis | geral | Tipo 0 |
 
 ---
 
@@ -12414,6 +12427,49 @@ Compreender essa sequência é compreender uma das bases mais importantes da ci�
 
 ---
 
-# 151. Autor
+# 151. Tópicos avançados para aprofundamento
+
+Os tópicos abaixo ampliam os conteúdos principais deste guia e podem ser estudados em uma etapa posterior, especialmente em disciplinas mais avançadas de teoria da computação e compiladores.
+
+```text
+Teorema de Kleene
+Construção de Thompson
+Conversão de AFND para AFD
+Minimização de AFD
+Lema do bombeamento para linguagens regulares
+Lema do bombeamento para linguagens livres de contexto
+Propriedades de fechamento de linguagens
+FIRST e FOLLOW
+Parsing LL(1)
+Parsing LR
+Remoção de recursão à esquerda
+Fatoração à esquerda
+Tratamento de erros em parsers
+Gramáticas atribuídas
+Código intermediário de três endereços
+Otimização de código
+Geração de código final
+```
+
+Esses tópicos não substituem os fundamentos apresentados ao longo do material. Eles indicam caminhos naturais para continuar os estudos após consolidar alfabetos, palavras, linguagens, autômatos, expressões regulares, gramáticas e as etapas iniciais de compilação.
+
+---
+
+# 152. Referências recomendadas
+
+- AHO, Alfred V.; LAM, Monica S.; SETHI, Ravi; ULLMAN, Jeffrey D. **Compiladores: princípios, técnicas e ferramentas**.
+- HOPCROFT, John E.; MOTWANI, Rajeev; ULLMAN, Jeffrey D. **Introdução à Teoria de Autômatos, Linguagens e Computação**.
+- SIPSER, Michael. **Introdução à Teoria da Computação**.
+- LOUDEN, Kenneth C. **Compiladores: princípios e práticas**.
+
+---
+
+# 153. Licença
+
+Este material está disponível para fins educacionais. O uso, compartilhamento e adaptação são permitidos mediante crédito ao autor.
+
+---
+
+# 154. Autor
 
 André Vinícius Branches Cunha
